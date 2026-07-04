@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Log In or Sign Up — Chalo Rentals</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">🚗</span>
+      <span>Chalo<span style="color:var(--marigold-500)">Rentals</span><span class="brand-sub">SELF-DRIVE · INDIA</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="cars.html">Browse Cars</a>
+      <a href="booking.html">Book a Car</a>
+      <a href="booking-history.html">My Bookings</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" aria-label="Switch to dark mode">🌙</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="auth-shell">
+  <div class="auth-art">
+    <span class="hero-eyebrow" style="margin-bottom:18px;">🇮🇳 12,000+ renters</span>
+    <h2>Your trip, your terms.</h2>
+    <p>Save your details, track bookings, and check out faster every time you book a car across India.</p>
+    <div class="route-strip" style="margin-top:40px;">
+      <span style="font-size:12px; color:#9AA4B6;">Sign up</span>
+      <span class="route-strip-line"></span>
+      <span style="font-size:12px; color:#9AA4B6;">Hit the road</span>
+    </div>
+  </div>
+
+  <div class="auth-form-side">
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-tab="login">Log In</button>
+        <button type="button" class="auth-tab" data-tab="signup">Sign Up</button>
+      </div>
+
+      <div class="success-banner" id="authSuccess">✅ Welcome! Redirecting you home...</div>
+
+      <!-- LOGIN PANEL -->
+      <form class="auth-panel active" id="loginPanel" novalidate>
+        <div class="form-group">
+          <label for="loginEmail">Email address</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" />
+          <div class="field-error" id="err-loginEmail">Enter a valid email address.</div>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" />
+          <div class="field-error" id="err-loginPassword">Password must be at least 6 characters.</div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Log In</button>
+        <p class="hint" style="text-align:center; margin-top:16px;">This is a UI demo — no real account is created.</p>
+      </form>
+
+      <!-- SIGNUP PANEL -->
+      <form class="auth-panel" id="signupPanel" novalidate>
+        <div class="form-group">
+          <label for="signupName">Full name</label>
+          <input type="text" id="signupName" placeholder="e.g. Ananya Verma" />
+          <div class="field-error" id="err-signupName">Please enter your full name.</div>
+        </div>
+        <div class="form-group">
+          <label for="signupEmail">Email address</label>
+          <input type="email" id="signupEmail" placeholder="you@example.com" />
+          <div class="field-error" id="err-signupEmail">Enter a valid email address.</div>
+        </div>
+        <div class="form-group">
+          <label for="signupPhone">Phone number</label>
+          <input type="tel" id="signupPhone" placeholder="98765 43210" maxlength="10" />
+          <div class="field-error" id="err-signupPhone">Enter a valid 10-digit Indian mobile number.</div>
+        </div>
+        <div class="form-group">
+          <label for="signupPassword">Create password</label>
+          <input type="password" id="signupPassword" placeholder="••••••••" />
+          <div class="field-error" id="err-signupPassword">Password must be at least 6 characters.</div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

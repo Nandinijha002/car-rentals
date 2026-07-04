@@ -1,0 +1,18 @@
+{
+  "name": "chalo-rentals-backend",
+  "version": "2.0.0",
+  "description": "Simple Node.js + Express backend for Chalo Rentals, using a local JSON file as the database (no MongoDB/Atlas setup needed)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node utils/seedCars.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

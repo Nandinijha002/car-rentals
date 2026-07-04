@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chalo Rentals — Self-Drive & Chauffeur Car Rentals Across India</title>
+<meta name="description" content="Rent cars across Delhi, Mumbai, Bengaluru, Pune and 10+ Indian cities. Transparent ₹ pricing, no hidden charges." />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<header class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">🚗</span>
+      <span>Chalo<span style="color:var(--marigold-500)">Rentals</span><span class="brand-sub">SELF-DRIVE · INDIA</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html" class="active">Home</a>
+      <a href="cars.html">Browse Cars</a>
+      <a href="booking.html">Book a Car</a>
+      <a href="booking-history.html">My Bookings</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" aria-label="Switch to dark mode">🌙</button>
+      <div data-auth-pill style="display:flex; gap:10px;"></div>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-eyebrow">🇮🇳 Now in 10+ Indian cities</span>
+        <h1>Your next road trip starts with a <span>chalo.</span></h1>
+        <p>Self-drive and chauffeur-driven cars across India — hatchbacks for the city, SUVs for the ghats, and everything in between. Transparent rupee pricing, zero surprise fees.</p>
+        <div class="hero-cta-row">
+          <a href="cars.html" class="btn btn-primary">Browse Cars →</a>
+          <a href="booking.html" class="btn btn-outline">Book Now</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">12,000+</div>
+            <div class="hero-stat-label">Happy renters</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">10+</div>
+            <div class="hero-stat-label">Cities covered</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">4.6★</div>
+            <div class="hero-stat-label">Average rating</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img
+          src="https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?w=800&h=600&fit=crop"
+          alt="Hyundai Creta SUV available for rent"
+          onerror="this.onerror=null; this.src='http://localhost:5000/api/cars/2/image'"
+        />
+        <div class="hero-visual-badge">
+          <span>Hyundai Creta · Bengaluru</span>
+          <span class="price">₹2,899/day</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-road"></div>
+</section>
+
+<!-- ===================== SEARCH WIDGET ===================== -->
+<div class="container">
+  <div class="search-home-wrap">
+    <form class="search-card" id="homeSearchForm">
+      <div class="search-card-route">
+        <div class="route-strip">
+          <span style="font-size:13px; font-weight:600; color:var(--text-secondary);">Pickup city</span>
+          <span class="route-strip-line"></span>
+          <span style="font-size:13px; font-weight:600; color:var(--text-secondary);">Your destination</span>
+        </div>
+      </div>
+      <div class="search-grid">
+        <div class="field">
+          <label for="homeCity">City</label>
+          <select id="homeCity" name="city">
+            <option value="">All cities</option>
+            <option>Delhi</option>
+            <option>Mumbai</option>
+            <option>Bengaluru</option>
+            <option>Pune</option>
+            <option>Jaipur</option>
+            <option>Chennai</option>
+            <option>Hyderabad</option>
+            <option>Kolkata</option>
+            <option>Ahmedabad</option>
+            <option>Chandigarh</option>
+            <option>Lucknow</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="homePickup">Pickup date</label>
+          <input type="date" id="homePickup" name="pickup" />
+        </div>
+        <div class="field">
+          <label for="homeDrop">Drop date</label>
+          <input type="date" id="homeDrop" name="drop" />
+        </div>
+        <div class="field">
+          <label for="homeType">Car type</label>
+          <select id="homeType" name="type">
+            <option value="">Any type</option>
+            <option>Hatchback</option>
+            <option>Sedan</option>
+            <option>SUV</option>
+            <option>MUV</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Search Cars</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== TRUST STRIP ===================== -->
+<div class="container">
+  <div class="trust-strip" data-animate>
+    <div class="trust-item">
+      <div class="trust-icon">🛣️</div>
+      <h4>Pan-India fleet</h4>
+      <p>Pick up in one city, explore another.</p>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">💸</div>
+      <h4>Rupee-clear pricing</h4>
+      <p>What you see at search is what you pay.</p>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">🛡️</div>
+      <h4>Verified vehicles</h4>
+      <p>RC, insurance & PUC checked for every car.</p>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">📞</div>
+      <h4>24×7 roadside help</h4>
+      <p>Support in Hindi, English & 6 regional languages.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider" />
+
+<!-- ===================== FEATURED CARS ===================== -->
+<div class="container">
+  <span class="eyebrow">Featured this week</span>
+  <h2 class="section-title">Popular picks across India</h2>
+  <p class="section-subtitle">A mix of city hatchbacks, highway-ready SUVs, and family MUVs — handpicked from our most-booked listings.</p>
+  <div class="cars-grid" id="featuredGrid" data-animate></div>
+  <div style="text-align:center; margin-top:40px;">
+    <a href="cars.html" class="btn btn-outline">View All Cars →</a>
+  </div>
+</div>
+
+<!-- ===================== CTA BAND ===================== -->
+<div class="container">
+  <div style="margin-top:var(--gap-section); background:var(--navy-800); border-radius:var(--radius-lg); padding:56px; text-align:center; color:var(--white);">
+    <h2 style="color:var(--white); font-size:clamp(24px,3.5vw,34px); margin-bottom:14px;">Ready for your next trip?</h2>
+    <p style="color:#C7CEDB; max-width:480px; margin:0 auto 28px;">Book in under 3 minutes. Free cancellation up to 24 hours before pickup.</p>
+    <a href="booking.html" class="btn btn-primary">Start Booking →</a>
+  </div>
+</div>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container footer-route">
+    <div class="route-strip">
+      <span style="font-size:12px; color:#7E8AA0;">Your city</span>
+      <span class="route-strip-line"></span>
+      <span style="font-size:12px; color:#7E8AA0;">Anywhere in India</span>
+    </div>
+  </div>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="brand"><span class="brand-mark">🚗</span><span>ChaloRentals</span></a>
+      <p>Self-drive and chauffeur car rentals across 10+ Indian cities. Built for road trips, business travel, and everything between.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram">📷</a>
+        <a href="#" aria-label="Twitter">🐦</a>
+        <a href="#" aria-label="Facebook">📘</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="cars.html">Browse cars</a></li>
+        <li><a href="booking.html">Book a car</a></li>
+        <li><a href="booking-history.html">My bookings</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Terms & policies</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:+911140001234">+91 11 4000 1234</a></li>
+        <li><a href="mailto:support@chalorentals.in">support@chalorentals.in</a></li>
+        <li><a href="#">Connaught Place, New Delhi</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Chalo Rentals Pvt. Ltd. All rights reserved.</span>
+    <span>Made for the Indian road 🇮🇳</span>
+  </div>
+</footer>
+
+<script src="js/cars-data.js"></script>
+<script src="js/main.js"></script>
+<script>
+  function carCardTemplate(car) {
+    const statusClass = car.available ? "status-available" : "status-booked";
+    const statusText = car.available ? "Available" : "Booked";
+    const fallback = `http://localhost:5000/api/cars/${car._id || car.id}/image`;
+    return `
+      <div class="car-card">
+        <div class="car-card-img-wrap">
+          <img
+            src="${car.image}"
+            alt="${car.name}"
+            loading="lazy"
+            onerror="this.onerror=null; this.src='${fallback}'"
+          />
+          <span class="car-card-badge">${car.category}</span>
+          <span class="car-card-status ${statusClass}">${statusText}</span>
+        </div>
+        <div class="car-card-body">
+          <div class="car-card-top">
+            <div>
+              <h3>${car.name}</h3>
+              <span class="car-card-city">📍 ${car.city}</span>
+            </div>
+            <span class="car-card-rating">★ ${car.rating}</span>
+          </div>
+          <div class="car-card-specs">
+            <span>⛽ ${car.fuelType}</span>
+            <span>👤 ${car.seats} seats</span>
+            <span>⚙️ ${car.transmission}</span>
+          </div>
+          <div class="car-card-foot">
+            <div class="car-card-price">₹${car.pricePerDay.toLocaleString("en-IN")}<small> /day</small></div>
+            <a href="car-details.html?id=${car._id || car.id}" class="btn btn-ghost btn-sm">Details</a>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  async function renderFeatured() {
+    const grid = document.getElementById("featuredGrid");
+    try {
+      const cars = await ChaloAPI.getCars();
+      grid.innerHTML = cars.slice(0, 6).map(carCardTemplate).join("");
+    } catch (err) {
+      grid.innerHTML = `<p style="color:var(--text-secondary); grid-column:1/-1;">
+        Couldn't load cars. Make sure the backend server is running on port 5000.
+      </p>`;
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", renderFeatured);
+
+  document.getElementById("homeSearchForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const params = new URLSearchParams();
+    const city = document.getElementById("homeCity").value;
+    const type = document.getElementById("homeType").value;
+    if (city) params.set("city", city);
+    if (type) params.set("type", type);
+    window.location.href = "cars.html" + (params.toString() ? "?" + params.toString() : "");
+  });
+</script>
+</body>
+</html>

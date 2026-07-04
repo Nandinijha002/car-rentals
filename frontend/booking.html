@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Book a Car — Chalo Rentals</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">🚗</span>
+      <span>Chalo<span style="color:var(--marigold-500)">Rentals</span><span class="brand-sub">SELF-DRIVE · INDIA</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="cars.html">Browse Cars</a>
+      <a href="booking.html" class="active">Book a Car</a>
+      <a href="booking-history.html">My Bookings</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" aria-label="Switch to dark mode">🌙</button>
+      <div data-auth-pill style="display:flex; gap:10px;"></div>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="page-header">
+  <div class="container">
+    <span class="eyebrow">Booking</span>
+    <h1>Reserve your car</h1>
+    <p>Fill in your details below. You'll get a confirmation instantly — no payment required to reserve.</p>
+  </div>
+</section>
+
+<div class="page-body">
+  <div class="container" style="display:grid; grid-template-columns: 1fr 1fr; gap:40px; align-items:start;">
+
+    <form class="form-card" id="bookingForm" novalidate>
+      <div class="success-banner" id="successBanner">✅ Booking request submitted! Check "My Bookings" for details.</div>
+
+      <div class="form-group">
+        <label for="fullName">Full name *</label>
+        <input type="text" id="fullName" name="fullName" placeholder="e.g. Aarav Sharma" />
+        <div class="field-error" id="err-fullName">Please enter your full name.</div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="phone">Phone number *</label>
+          <input type="tel" id="phone" name="phone" placeholder="98765 43210" maxlength="10" />
+          <div class="field-error" id="err-phone">Enter a valid 10-digit Indian mobile number.</div>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="email">Email address *</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" />
+          <div class="field-error" id="err-email">Enter a valid email address.</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="carSelect">Choose a car *</label>
+        <select id="carSelect" name="carSelect">
+          <option value="">Select a car</option>
+        </select>
+        <div class="field-error" id="err-carSelect">Please choose a car.</div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="pickupDate">Pickup date *</label>
+          <input type="date" id="pickupDate" name="pickupDate" />
+          <div class="field-error" id="err-pickupDate">Choose a pickup date.</div>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="dropDate">Drop date *</label>
+          <input type="date" id="dropDate" name="dropDate" />
+          <div class="field-error" id="err-dropDate">Drop date must be after pickup date.</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="city">Pickup city *</label>
+        <select id="city" name="city">
+          <option value="">Select city</option>
+          <option>Delhi</option>
+          <option>Mumbai</option>
+          <option>Bengaluru</option>
+          <option>Pune</option>
+          <option>Jaipur</option>
+          <option>Chennai</option>
+          <option>Hyderabad</option>
+          <option>Kolkata</option>
+          <option>Ahmedabad</option>
+          <option>Chandigarh</option>
+          <option>Lucknow</option>
+        </select>
+        <div class="field-error" id="err-city">Please select a pickup city.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="notes">Notes for the host (optional)</label>
+        <textarea id="notes" name="notes" rows="3" placeholder="e.g. Need a child seat, late-night pickup, etc."></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Submit Booking Request</button>
+    </form>
+
+    <aside class="form-card" id="summaryCard" style="background:var(--surface-alt); border-style:dashed;">
+      <h3 style="margin-bottom:16px;">Booking summary</h3>
+      <div id="summaryEmpty" style="color:var(--text-secondary); font-size:14px;">Select a car and dates to see your estimated total.</div>
+      <div id="summaryFilled" style="display:none;">
+        <img id="summaryImg" style="width:100%; border-radius:var(--radius-md); margin-bottom:16px; aspect-ratio:16/10; object-fit:cover;" />
+        <div class="form-summary">
+          <div class="form-summary-row"><span>Car</span><span id="summaryCarName">—</span></div>
+          <div class="form-summary-row"><span>Daily rate</span><span id="summaryRate">—</span></div>
+          <div class="form-summary-row"><span>No. of days</span><span id="summaryDays">—</span></div>
+          <div class="form-summary-row total"><span>Estimated total</span><span id="summaryTotal">—</span></div>
+        </div>
+        <p class="hint">Final amount confirmed after host approval. Security deposit collected separately.</p>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container footer-route">
+    <div class="route-strip">
+      <span style="font-size:12px; color:#7E8AA0;">Your city</span>
+      <span class="route-strip-line"></span>
+      <span style="font-size:12px; color:#7E8AA0;">Anywhere in India</span>
+    </div>
+  </div>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="brand"><span class="brand-mark">🚗</span><span>ChaloRentals</span></a>
+      <p>Self-drive and chauffeur car rentals across 10+ Indian cities.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram">📷</a>
+        <a href="#" aria-label="Twitter">🐦</a>
+        <a href="#" aria-label="Facebook">📘</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="cars.html">Browse cars</a></li>
+        <li><a href="booking.html">Book a car</a></li>
+        <li><a href="booking-history.html">My bookings</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Terms & policies</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:+911140001234">+91 11 4000 1234</a></li>
+        <li><a href="mailto:support@chalorentals.in">support@chalorentals.in</a></li>
+        <li><a href="#">Connaught Place, New Delhi</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Chalo Rentals Pvt. Ltd. All rights reserved.</span>
+    <span>Made for the Indian road 🇮🇳</span>
+  </div>
+</footer>
+
+<script src="js/cars-data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

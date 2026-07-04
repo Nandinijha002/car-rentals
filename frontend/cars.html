@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Browse Cars — Chalo Rentals</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">🚗</span>
+      <span>Chalo<span style="color:var(--marigold-500)">Rentals</span><span class="brand-sub">SELF-DRIVE · INDIA</span></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="cars.html" class="active">Browse Cars</a>
+      <a href="booking.html">Book a Car</a>
+      <a href="booking-history.html">My Bookings</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" aria-label="Switch to dark mode">🌙</button>
+      <div data-auth-pill style="display:flex; gap:10px;"></div>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="page-header">
+  <div class="container">
+    <span class="eyebrow">Fleet</span>
+    <h1>Find your ride, anywhere in India</h1>
+    <p>Search by name, filter by price, category or fuel type — every listing shows real-time availability.</p>
+  </div>
+</section>
+
+<div class="page-body">
+  <div class="container">
+
+    <form class="filters-bar" id="filtersBar">
+      <div class="field">
+        <label for="searchInput">Search by name or model</label>
+        <input type="text" id="searchInput" placeholder="e.g. Swift, Creta, Thar..." />
+      </div>
+      <div class="field">
+        <label for="cityFilter">City</label>
+        <select id="cityFilter">
+          <option value="">All cities</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="categoryFilter">Category</label>
+        <select id="categoryFilter">
+          <option value="">All categories</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="priceFilter">Max price / day</label>
+        <select id="priceFilter">
+          <option value="">Any price</option>
+          <option value="1500">Up to ₹1,500</option>
+          <option value="2000">Up to ₹2,000</option>
+          <option value="2500">Up to ₹2,500</option>
+          <option value="3000">Up to ₹3,000</option>
+          <option value="999999">Up to ₹3,500+</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-ghost" id="clearFilters">Clear</button>
+    </form>
+
+    <div class="results-meta">
+      <span id="resultsCount">Showing all cars</span>
+      <select id="sortBy" style="border:1.5px solid var(--border-color); border-radius:8px; padding:8px 12px; background:var(--surface); color:var(--text-primary);">
+        <option value="default">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating-desc">Rating: High to Low</option>
+      </select>
+    </div>
+
+    <div class="cars-grid" id="carsGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <div class="empty-state-icon">🔍</div>
+      <h3>No cars match your filters</h3>
+      <p>Try widening your price range or clearing a filter.</p>
+    </div>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container footer-route">
+    <div class="route-strip">
+      <span style="font-size:12px; color:#7E8AA0;">Your city</span>
+      <span class="route-strip-line"></span>
+      <span style="font-size:12px; color:#7E8AA0;">Anywhere in India</span>
+    </div>
+  </div>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="brand"><span class="brand-mark">🚗</span><span>ChaloRentals</span></a>
+      <p>Self-drive and chauffeur car rentals across 10+ Indian cities.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram">📷</a>
+        <a href="#" aria-label="Twitter">🐦</a>
+        <a href="#" aria-label="Facebook">📘</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="cars.html">Browse cars</a></li>
+        <li><a href="booking.html">Book a car</a></li>
+        <li><a href="booking-history.html">My bookings</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Terms & policies</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:+911140001234">+91 11 4000 1234</a></li>
+        <li><a href="mailto:support@chalorentals.in">support@chalorentals.in</a></li>
+        <li><a href="#">Connaught Place, New Delhi</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Chalo Rentals Pvt. Ltd. All rights reserved.</span>
+    <span>Made for the Indian road 🇮🇳</span>
+  </div>
+</footer>
+
+<script src="js/cars-data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/cars-listing.js"></script>
+</body>
+</html>
